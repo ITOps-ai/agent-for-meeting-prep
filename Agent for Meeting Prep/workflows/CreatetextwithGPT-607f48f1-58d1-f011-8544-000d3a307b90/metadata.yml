@@ -1,0 +1,30 @@
+﻿jsonFileName: workflows/CreatetextwithGPT-607f48f1-58d1-f011-8544-000d3a307b90/workflow.json
+workflowId: 607f48f1-58d1-f011-8544-000d3a307b90
+name: Create text with GPT
+type: 1
+description: This flow starts when a manual trigger is activated, prompting the user to provide text input. Once triggered, it sends the input to an AI Builder action that processes the text using a custom prompt. The flow is designed to analyze or interpret the provided text based on the AI model’s configuration. The logical sequence is determined by the completion of each action, not their order in the list. There are no additional steps or outputs defined beyond the AI Builder processing, making the flow simple and focused on text analysis.
+subprocess: false
+category: 5
+mode: 0
+scope: 4
+onDemand: false
+triggerOnCreate: false
+triggerOnDelete: false
+asyncAutodelete: false
+syncWorkflowLogOnFailure: false
+stateCode: 1
+statusCode: 2
+runAs: 1
+isTransacted: true
+introducedVersion: 1.0
+isCustomizable:
+  value: true
+  canBeChanged: true
+  managedPropertyLogicalName: iscustomizableanddeletable
+businessProcessType: 0
+isCustomProcessingStepAllowedForOtherPublishers:
+  value: true
+  canBeChanged: true
+  managedPropertyLogicalName: canbedeleted
+modernFlowType: 1
+primaryEntity: none

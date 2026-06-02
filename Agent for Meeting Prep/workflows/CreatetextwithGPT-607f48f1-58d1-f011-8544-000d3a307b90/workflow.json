@@ -1,0 +1,274 @@
+﻿{
+  "properties": {
+    "connectionReferences": {
+      "shared_commondataserviceforapps": {
+        "api": {
+          "name": "shared_commondataserviceforapps"
+        },
+        "connection": {
+          "connectionReferenceLogicalName": "new_sharedcommondataserviceforapps_30692"
+        },
+        "runtimeSource": "embedded"
+      },
+      "shared_wordonlinebusiness": {
+        "api": {
+          "name": "shared_wordonlinebusiness"
+        },
+        "connection": {
+          "connectionReferenceLogicalName": "new_sharedwordonlinebusiness_e19a6"
+        },
+        "runtimeSource": "invoker"
+      },
+      "shared_sharepointonline": {
+        "api": {
+          "name": "shared_sharepointonline"
+        },
+        "connection": {
+          "connectionReferenceLogicalName": "new_sharedsharepointonline_a70b3"
+        },
+        "runtimeSource": "invoker"
+      }
+    },
+    "definition": {
+      "$schema": "https://schema.management.azure.com/providers/Microsoft.Logic/schemas/2016-06-01/workflowdefinition.json#",
+      "contentVersion": "1.0.0.0",
+      "parameters": {
+        "$authentication": {
+          "defaultValue": {},
+          "type": "SecureObject"
+        },
+        "$connections": {
+          "defaultValue": {},
+          "type": "Object"
+        }
+      },
+      "triggers": {
+        "manual": {
+          "type": "Request",
+          "kind": "Skills",
+          "inputs": {
+            "schema": {
+              "type": "object",
+              "properties": {
+                "text": {
+                  "description": "Please enter your input",
+                  "title": "MeetingRawText",
+                  "type": "string",
+                  "x-ms-content-hint": "TEXT",
+                  "x-ms-dynamically-added": true
+                }
+              },
+              "required": [
+                "text"
+              ]
+            }
+          },
+          "metadata": {
+            "operationMetadataId": "c1155c46-b962-4ee7-a936-38e4e7bf06a1"
+          }
+        }
+      },
+      "actions": {
+        "Run_a_prompt": {
+          "type": "OpenApiConnection",
+          "inputs": {
+            "parameters": {
+              "recordId": "80913bfd-d526-433b-895d-80276665c489",
+              "item/requestv2/MeetingRawText": "@triggerBody()?[\u0027text\u0027]"
+            },
+            "host": {
+              "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps",
+              "operationId": "aibuilderpredict_customprompt",
+              "connectionName": "shared_commondataserviceforapps"
+            }
+          },
+          "runAfter": {},
+          "metadata": {
+            "flowSystemMetadata": {
+              "portalOperationId": "aibuilderpredict_customprompt",
+              "portalOperationGroup": "aibuilder",
+              "portalOperationApiDisplayNameOverride": "AI Builder",
+              "portalOperationIconOverride": "https://content.powerapps.com/resource/makerx/static/pauto/images/designeroperations/aiBuilderNew.51dbdb6b.png",
+              "portalOperationBrandColorOverride": "#0A76C4",
+              "portalOperationApiTierOverride": "Standard"
+            },
+            "operationMetadataId": "12a0a4f9-0194-4e5b-b1fb-4b453f53e610"
+          }
+        },
+        "Populate_a_Microsoft_Word_template": {
+          "type": "OpenApiConnection",
+          "inputs": {
+            "parameters": {
+              "source": "sites/nicolawealth.sharepoint.com,66b1babb-57cc-46c6-a829-d46acfc22249,dc65c51a-a9bb-4b24-9bd0-60cf9d36bb47",
+              "drive": "b!u7qxZsxXxkaoKdRqz8IiSRrFZdy7qSRLm9Bgz502u0cdQ-02wklWT4SNFvBWLHH4",
+              "file": "01P6EEVAGJQSCLV7JQQVAI7Q4254W43NMK",
+              "dynamicFileSchema/47348989": "@body(\u0027Parse_JSON\u0027)?[\u0027ClientNames\u0027]",
+              "dynamicFileSchema/263588438": "@body(\u0027Parse_JSON\u0027)?[\u0027ActionItems\u0027]",
+              "dynamicFileSchema/704677775": "@body(\u0027Parse_JSON\u0027)?[\u0027InvestmentReview\u0027]",
+              "dynamicFileSchema/2032834290": "@body(\u0027Parse_JSON\u0027)?[\u0027EstateAndWills\u0027]",
+              "dynamicFileSchema/2034220548": "@body(\u0027Parse_JSON\u0027)?[\u0027AdvisorNames\u0027]",
+              "dynamicFileSchema/-1016064684": "@body(\u0027Parse_JSON\u0027)?[\u0027DateLocation\u0027]",
+              "dynamicFileSchema/-19464177": "@body(\u0027Parse_JSON\u0027)?[\u0027GeneralUpdates\u0027]",
+              "dynamicFileSchema/-1864126449": "@body(\u0027Parse_JSON\u0027)?[\u0027Financials\u0027]",
+              "dynamicFileSchema/-553934407": "@body(\u0027Parse_JSON\u0027)?[\u0027CashFlowPlanning\u0027]",
+              "dynamicFileSchema/-625084634": "@body(\u0027Parse_JSON\u0027)?[\u0027Insurance\u0027]",
+              "dynamicFileSchema/-1208031": "@body(\u0027Parse_JSON\u0027)?[\u0027OtherItems\u0027]"
+            },
+            "host": {
+              "apiId": "/providers/Microsoft.PowerApps/apis/shared_wordonlinebusiness",
+              "operationId": "CreateFileItem",
+              "connectionName": "shared_wordonlinebusiness"
+            }
+          },
+          "runAfter": {
+            "Parse_JSON": [
+              "Succeeded"
+            ]
+          },
+          "metadata": {
+            "01P6EEVAGJQSCLV7JQQVAI7Q4254W43NMK": "/Good to Know/M365/Meeting Agenda template.docx",
+            "operationMetadataId": "179864e4-75c8-488a-a7fd-4f41215ea44f"
+          }
+        },
+        "Parse_JSON": {
+          "type": "ParseJson",
+          "inputs": {
+            "content": "@outputs(\u0027Run_a_prompt\u0027)?[\u0027body\u0027][\u0027responsev2\u0027][\u0027predictionOutput\u0027][\u0027text\u0027]",
+            "schema": {
+              "type": "object",
+              "properties": {
+                "ClientNames": {
+                  "type": "string"
+                },
+                "AdvisorNames": {
+                  "type": "string"
+                },
+                "DateLocation": {
+                  "type": "string"
+                },
+                "GeneralUpdates": {
+                  "type": "string"
+                },
+                "Financials": {
+                  "type": "string"
+                },
+                "CashFlowPlanning": {
+                  "type": "string"
+                },
+                "InvestmentReview": {
+                  "type": "string"
+                },
+                "Insurance": {
+                  "type": "string"
+                },
+                "EstateAndWills": {
+                  "type": "string"
+                },
+                "OtherItems": {
+                  "type": "string"
+                },
+                "ActionItems": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "runAfter": {
+            "Run_a_prompt": [
+              "Succeeded"
+            ]
+          },
+          "metadata": {
+            "operationMetadataId": "5940a1fd-a722-419c-a474-7d03a21da2fd"
+          }
+        },
+        "Create_file": {
+          "type": "OpenApiConnection",
+          "inputs": {
+            "parameters": {
+              "dataset": "https://nicolawealth.sharepoint.com/sites/Projects-1066-AIAgentforAdvisorMeetingNotes",
+              "folderPath": "/Shared Documents/M365",
+              "name": "@concat(\u0027MeetingNotes-\u0027, utcNow(\u0027yyyyMMdd-HHmmss\u0027), \u0027.docx\u0027)",
+              "body": "@body(\u0027Populate_a_Microsoft_Word_template\u0027)"
+            },
+            "host": {
+              "apiId": "/providers/Microsoft.PowerApps/apis/shared_sharepointonline",
+              "operationId": "CreateFile",
+              "connectionName": "shared_sharepointonline"
+            }
+          },
+          "runAfter": {
+            "Populate_a_Microsoft_Word_template": [
+              "Succeeded"
+            ]
+          },
+          "runtimeConfiguration": {
+            "contentTransfer": {
+              "transferMode": "Chunked"
+            }
+          },
+          "metadata": {
+            "operationMetadataId": "c8feb3db-0eae-45d8-b23c-ca117cfe78c4"
+          }
+        },
+        "Create_sharing_link_for_a_file_or_folder": {
+          "type": "OpenApiConnection",
+          "inputs": {
+            "parameters": {
+              "dataset": "https://nicolawealth.sharepoint.com/sites/Projects-1066-AIAgentforAdvisorMeetingNotes",
+              "table": "e46463f9-4843-47a7-b6d2-cce8bef1f0c3",
+              "id": "@outputs(\u0027Create_file\u0027)?[\u0027body/ItemId\u0027]",
+              "permission/type": "view",
+              "permission/scope": "organization"
+            },
+            "host": {
+              "apiId": "/providers/Microsoft.PowerApps/apis/shared_sharepointonline",
+              "operationId": "CreateSharingLink",
+              "connectionName": "shared_sharepointonline"
+            }
+          },
+          "runAfter": {
+            "Create_file": [
+              "Succeeded"
+            ]
+          },
+          "metadata": {
+            "operationMetadataId": "f4c906ab-afa9-40e8-8531-b7d86bd431c8"
+          }
+        },
+        "Respond_to_the_agent": {
+          "type": "Response",
+          "kind": "Skills",
+          "inputs": {
+            "schema": {
+              "type": "object",
+              "properties": {
+                "here_is_your_file": {
+                  "title": "here is your file",
+                  "x-ms-dynamically-added": true,
+                  "type": "string"
+                }
+              },
+              "additionalProperties": {}
+            },
+            "statusCode": 200,
+            "body": {
+              "here_is_your_file": "@{outputs(\u0027Create_sharing_link_for_a_file_or_folder\u0027)?[\u0027body/link/webUrl\u0027]}"
+            }
+          },
+          "runAfter": {
+            "Create_sharing_link_for_a_file_or_folder": [
+              "Succeeded"
+            ]
+          },
+          "metadata": {
+            "operationMetadataId": "bd507e32-79c1-4c51-ace4-fd9af139a1c6"
+          }
+        }
+      },
+      "outputs": {},
+      "description": "This flow starts when a manual trigger is activated, prompting the user to provide text input. Once triggered, it sends the input to an AI Builder action that processes the text using a custom prompt. The flow is designed to analyze or interpret the provided text based on the AI model\u2019s configuration. The logical sequence is determined by the completion of each action, not their order in the list. There are no additional steps or outputs defined beyond the AI Builder processing, making the flow simple and focused on text analysis."
+    }
+  },
+  "schemaVersion": "1.0.0.0"
+}

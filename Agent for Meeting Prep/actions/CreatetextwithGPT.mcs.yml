@@ -1,0 +1,11 @@
+mcs.metadata:
+  componentName: Create text with GPT
+kind: TaskDialog
+outputs:
+  - propertyName: here_is_your_file
+
+action:
+  kind: InvokeFlowTaskAction
+  flowId: 607f48f1-58d1-f011-8544-000d3a307b90
+
+outputMode: All

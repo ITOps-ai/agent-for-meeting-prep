@@ -1,0 +1,41 @@
+displayName: Agent for Meeting Prep
+schemaName: cr8dd_testAgentForScribeWpai
+accessControlPolicy: Any
+authenticationMode: Integrated
+authenticationTrigger: Always
+configuration:
+  channels:
+    - channelId: MsTeams
+
+    - channelId: Microsoft365Copilot
+
+  settings:
+    GenerativeActionsEnabled: true
+
+  isAgentConnectable: true
+  publishOnCreate: false
+  publishOnImport: true
+  gPTSettings:
+    defaultSchemaName: cr8dd_testAgentForScribeWpai.gpt.default
+
+  isLightweightBot: false
+  aISettings:
+    useModelKnowledge: true
+    isFileAnalysisEnabled: true
+    isSemanticSearchEnabled: true
+    contentModeration: Medium
+    optInUseLatestModels: false
+
+  recognizer:
+    kind: GenerativeAIRecognizer
+
+  analyticsSettings:
+    roiCalculation:
+      kind: SessionBasedRoiCalculationSettings
+      currencyCode: CAD
+      savedCost: 100
+      savedTimeInSeconds: 3600
+
+publishedOn: 2026-05-22T19:19:10.0000000Z
+template: default-2.1.0
+language: 1033

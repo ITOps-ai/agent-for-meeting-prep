@@ -1,0 +1,18 @@
+mcs.metadata:
+  componentName: Insurance policy information, lifeguide,beneficiary designations
+kind: AdaptiveDialog
+modelDescription: Insurance policy information
+beginDialog:
+  kind: OnRecognizedIntent
+  id: main
+  intent: {}
+  actions:
+    - kind: SendActivity
+      id: sendActivity_vO6P42
+      activity: Regarding your question, agent Llyod can help you!
+
+    - kind: EndConversation
+      id: olnMtN
+
+inputType: {}
+outputType: {}

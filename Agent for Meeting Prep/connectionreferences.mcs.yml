@@ -1,0 +1,11 @@
+﻿connectionReferences:
+  - connectionReferenceLogicalName: cr8dd_testAgentForScribeWpai.shared_a365copilotchatmcp.shared-a365copilotch-4e1f6fd9-5f80-4104-922a-fe7d6fee9c00
+    connectorId: /providers/Microsoft.PowerApps/apis/shared_a365copilotchatmcp
+  - connectionReferenceLogicalName: cr8dd_testAgentForScribeWpai.shared_a365memcp.shared-a365memcp-7636cda9-316a-4728-8318-952b2063799d
+    connectorId: /providers/Microsoft.PowerApps/apis/shared_a365memcp
+  - connectionReferenceLogicalName: new_sharedcommondataserviceforapps_30692
+    connectorId: /providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps
+  - connectionReferenceLogicalName: new_sharedsharepointonline_a70b3
+    connectorId: /providers/Microsoft.PowerApps/apis/shared_sharepointonline
+  - connectionReferenceLogicalName: new_sharedwordonlinebusiness_e19a6
+    connectorId: /providers/Microsoft.PowerApps/apis/shared_wordonlinebusiness
